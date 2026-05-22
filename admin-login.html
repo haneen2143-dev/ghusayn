@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>غُصين — دخول الإدارة</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body class="login-page">
+
+<div id="notification"></div>
+
+<div class="login-card">
+  <div class="login-logo">🌿</div>
+  <h1 class="login-brand">غُصين</h1>
+  <p class="login-sub">لوحة التحكم الإدارية</p>
+
+  <div class="form-group">
+    <label class="form-label" for="admin-user">اسم المستخدم</label>
+    <input class="form-control" id="admin-user" type="text"
+           placeholder="admin" autocomplete="username"/>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="admin-pass">كلمة المرور</label>
+    <input class="form-control" id="admin-pass" type="password"
+           placeholder="••••••••" autocomplete="current-password"/>
+  </div>
+
+  <button class="btn btn-primary btn-lg btn-full mt-2" onclick="loginAdmin()">
+    دخول إلى اللوحة ←
+  </button>
+
+  <div style="margin-top:1.5rem;padding:1rem;background:var(--sage-pale);border-radius:var(--radius-sm);text-align:right;">
+    <p style="font-size:0.8rem;color:var(--sage-dark);font-weight:600;margin-bottom:0.25rem;"> من هنا تُدار تفاصيل غُصين وتُنسج أجمل الترتيبات </p>
+  </div>
+
+  <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--grey-400);">
+    <a href="store.html" style="color:var(--sage);font-weight:600;">العودة للمتجر ←</a>
+  </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>غُصين — التقارير</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    :root {
+      --sage:         #7a9e7e;
+      --sage-dark:    #4e6e52;
+      --sage-light:   #c8deca;
+      --sage-pale:    #eef5ef;
+      --blush:        #e8c4c4;
+      --blush-deep:   #c47c7c;
+      --blush-pale:   #fdf0f0;
+      --olive:        #8a8a5a;
+      --grey-100:     #f7f7f5;
+      --grey-200:     #e8e8e4;
+      --grey-400:     #aaa9a3;
+      --grey-500:     #888884;
+      --grey-700:     #4a4a46;
+      --grey-900:     #1e1e1c;
+      --white:        #ffffff;
+      --font-display: 'Georgia', serif;
+      --font-body:    'Segoe UI', Tahoma, Arial, sans-serif;
+      --radius-sm:    8px;
+      --radius-md:    14px;
+      --shadow-sm:    0 2px 8px rgba(0,0,0,.07);
+      --shadow-md:    0 4px 20px rgba(0,0,0,.10);
+      --navbar-h:     64px;
+      --transition:   all .2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--grey-100);
+      color: var(--grey-700);
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      height: var(--navbar-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar-brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .brand-icon   { font-size: 1.4rem; }
+    .brand-name   { font-family: var(--font-display); font-size: 1.3rem; color: var(--sage-dark); font-weight: 600; }
+    .navbar-nav   { display: flex; gap: 1.75rem; }
+    .navbar-nav a { text-decoration: none; color: var(--grey-400); font-size: .9rem; font-weight: 500; transition: var(--transition); }
+    .navbar-nav a:hover, .navbar-nav a.active { color: var(--sage-dark); }
+
+    /* ── Notification ── */
+    #notification {
+      position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: var(--sage-dark); color: var(--white);
+      padding: .75rem 1.5rem; border-radius: 99px;
+      font-size: .9rem; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,.13); z-index: 9999;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1); white-space: nowrap;
+    }
+    #notification.show  { transform: translateX(-50%) translateY(0); }
+    #notification.error { background: var(--blush-deep); }
+
+    /* ══════════════════════════════════
+       REPORTS LAYOUT
+    ══════════════════════════════════ */
+    .reports-page { padding-top: var(--navbar-h); min-height: 100vh; }
+
+    .reports-hero {
+      background: linear-gradient(135deg, var(--sage-pale) 0%, var(--blush-pale) 100%);
+      padding: 2.5rem 2rem 2rem;
+      border-bottom: 1px solid var(--grey-200);
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .reports-hero h1 {
+      font-family: var(--font-display);
+      font-size: 2rem; color: var(--sage-dark); font-weight: 600; margin-bottom: .3rem;
+    }
+    .reports-hero p  { color: var(--grey-500); font-size: .9rem; }
+
+    .period-tabs { display: flex; gap: .5rem; }
+    .period-tab {
+      padding: .45rem 1rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--grey-200);
+      background: var(--white);
+      font-size: .82rem; font-weight: 600; cursor: pointer;
+      color: var(--grey-500); transition: var(--transition);
+    }
+    .period-tab.active { background: var(--sage-dark); color: var(--white); border-color: var(--sage-dark); }
+    .period-tab:hover:not(.active) { border-color: var(--sage); color: var(--sage-dark); }
+
+    .reports-body {
+      max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+
+    /* ── KPI Cards ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--grey-200);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 4px; height: 100%;
+      background: var(--sage);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .kpi-card.blush::before { background: var(--blush-deep); }
+    .kpi-card.olive::before { background: var(--olive); }
+    .kpi-card.gold::before  { background: #b8973a; }
+    .kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .kpi-icon  { font-size: 1.6rem; margin-bottom: .75rem; }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 600;
+      color: var(--grey-900); line-height: 1; margin-bottom: .4rem;
+    }
+    .kpi-label {
+      font-size: .78rem; color: var(--grey-400);
+      font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    }
+    .kpi-trend {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .78rem; font-weight: 700;
+      margin-top: .6rem; padding: .2rem .6rem; border-radius: 99px;
+    }
+    .kpi-trend.up   { background: #d1fae5; color: #065f46; }
+    .kpi-trend.down { background: #fee2e2; color: #991b1b; }
+
+    /* ── Section Card ── */
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--grey-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--grey-200);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+    }
+    .section-header h2 { font-size: 1rem; font-weight: 700; color: var(--grey-900); }
+    .section-header p  { font-size: .8rem; color: var(--grey-400); margin-top: .1rem; }
+
+    /* ── Chart ── */
+    .chart-area {
+      padding: 1.5rem;
+      height: 200px;
+      display: flex; align-items: flex-end; gap: .75rem;
+    }
+    .chart-bar-wrap {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .chart-bar {
+      width: 100%; border-radius: 6px 6px 0 0;
+      transition: height .6s cubic-bezier(.34,1.56,.64,1);
+      min-height: 6px;
+    }
+    .chart-bar.sage  { background: linear-gradient(to top, var(--sage-dark), var(--sage-light)); }
+    .chart-bar.blush { background: linear-gradient(to top, var(--blush-deep), var(--blush)); }
+    .chart-label { font-size: .72rem; color: var(--grey-400); font-weight: 600; }
+    .chart-val   { font-size: .7rem; color: var(--sage-dark); font-weight: 700; }
+
+    /* ── Table ── */
+    .rep-table-wrap { overflow-x: auto; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: .88rem;
+    }
+    thead { background: var(--grey-100); }
+    thead th {
+      padding: .8rem 1.25rem; text-align: right;
+      font-size: .75rem; font-weight: 700; color: var(--grey-400);
+      text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--grey-200); transition: var(--transition); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--grey-100); }
+    tbody td { padding: .85rem 1.25rem; vertical-align: middle; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .25rem .75rem; border-radius: 99px;
+      font-size: .76rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-blush { background: var(--blush-pale); color: var(--blush-deep); }
+    .badge-warn  { background: #fef3c7; color: #92400e; }
+    .badge-grey  { background: var(--grey-200); color: var(--grey-500); }
+
+    /* ── Top Products ── */
+    .top-products { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: .85rem; }
+
+    .top-prod-row {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .top-prod-rank {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--grey-100); border: 1.5px solid var(--grey-200);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 700; color: var(--grey-500); flex-shrink: 0;
+    }
+    .top-prod-rank.gold   { background: #fef9c3; border-color: #f59e0b; color: #92400e; }
+    .top-prod-rank.silver { background: #f3f4f6; border-color: #9ca3af; color: #374151; }
+    .top-prod-rank.bronze { background: #fdf2e9; border-color: #d97706; color: #78350f; }
+    .top-prod-emoji { font-size: 1.4rem; flex-shrink: 0; }
+    .top-prod-info  { flex: 1; min-width: 0; }
+    .top-prod-name  { font-weight: 600; font-size: .9rem; color: var(--grey-900); }
+    .top-prod-cat   { font-size: .75rem; color: var(--grey-400); }
+    .top-prod-bar-wrap { flex: 1; min-width: 80px; }
+    .top-prod-bar-track {
+      height: 7px; background: var(--grey-200); border-radius: 99px; overflow: hidden;
+    }
+    .top-prod-bar-fill { height: 100%; border-radius: 99px; background: var(--sage); }
+    .top-prod-pct { font-size: .8rem; font-weight: 700; color: var(--sage-dark); white-space: nowrap; }
+
+    /* ── Two Columns ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    /* ── Export Button ── */
+    .btn-export {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .5rem 1rem;
+      border: 1.5px solid var(--grey-200);
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--grey-700);
+      font-size: .82rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-export:hover { background: var(--sage-pale); border-color: var(--sage); color: var(--sage-dark); }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .reports-hero { flex-direction: column; align-items: flex-start; }
+      .reports-body { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="notification"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="store.html" class="navbar-brand">
+    <div class="brand-icon">🌿</div>
+    <span class="brand-name">غُصين</span>
+  </a>
+  <div class="navbar-nav">
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="reports.html" class="active">التقارير</a>
+    <a href="store.html">المتجر</a>
+  </div>
+</nav>
+
+<div class="reports-page">
+
+  <!-- Hero -->
+  <div class="reports-hero">
+    <div>
+      <h1>📊 التقارير والإحصاءات</h1>
+      <p>نظرة شاملة على أداء غُصين</p>
+    </div>
+    <div class="period-tabs">
+      <button class="period-tab active">هذا الشهر</button>
+      <button class="period-tab">هذا الربع</button>
+      <button class="period-tab">هذه السنة</button>
+    </div>
+  </div>
+
+  <div class="reports-body">
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-value" id="rep-revenue">—</div>
+        <div class="kpi-label">إجمالي الإيرادات</div>
+        <div class="kpi-trend up">▲ 18% عن الشهر الماضي</div>
+      </div>
+      <div class="kpi-card blush">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-value" id="rep-orders">—</div>
+        <div class="kpi-label">إجمالي الطلبات</div>
+        <div class="kpi-trend up">▲ 12% عن الشهر الماضي</div>
+      </div>
+      <div class="kpi-card olive">
+        <div class="kpi-icon">👩</div>
+        <div class="kpi-value" id="rep-customers">—</div>
+        <div class="kpi-label">إجمالي العملاء</div>
+        <div class="kpi-trend up">▲ 8% عن الشهر الماضي</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-icon">🌸</div>
+        <div class="kpi-value" id="rep-products">—</div>
+        <div class="kpi-label">المنتجات النشطة</div>
+        <div class="kpi-trend up">▲ متوفر</div>
+      </div>
+    </div>
+
+    <!-- Chart + Top Products -->
+    <div class="two-col">
+
+      <!-- Revenue Chart -->
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>📈 الإيرادات الشهرية</h2>
+            <p>آخر 6 أشهر</p>
+          </div>
+          <button class="btn-export">تصدير ↓</button>
+        </div>
+        <div class="chart-area" id="revenue-chart-rep"></div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>🏆 أكثر المنتجات مبيعاً</h2>
+            <p>بناءً على حجم المبيعات</p>
+          </div>
+        </div>
+        <div class="top-products" id="top-products-list"></div>
+      </div>
+
+    </div>
+
+    <!-- Monthly Table -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <h2>📅 التقرير الشهري المفصّل</h2>
+          <p>مقارنة الأداء شهراً بشهر</p>
+        </div>
+        <button class="btn-export">تصدير Excel ↓</button>
+      </div>
+      <div class="rep-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الشهر</th>
+              <th>عدد الطلبات</th>
+              <th>الإيرادات</th>
+              <th>النمو</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <h2>🌺 المبيعات حسب الفئة</h2>
+          <p>نسبة مساهمة كل فئة</p>
+        </div>
+      </div>
+      <div style="padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.85rem;" id="category-breakdown">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Period tabs
+  document.querySelectorAll('.period-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.period-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Revenue chart
+  const chartEl = document.getElementById('revenue-chart-rep');
+  if (chartEl) {
+    const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو'];
+    const vals   = [65, 78, 55, 90, 85, 95];
+    const revs   = [1820, 2340, 1560, 2860, 2600, 3100];
+    chartEl.innerHTML = months.map((m, i) => `
+      <div class="chart-bar-wrap">
+        <span class="chart-val">${(revs[i]/1000).toFixed(1)}k</span>
+        <div class="chart-bar sage" style="height:${vals[i]}%"></div>
+        <span class="chart-label">${m.slice(0,3)}</span>
+      </div>
+    `).join('');
+  }
+
+  // Top products
+  const topEl = document.getElementById('top-products-list');
+  if (topEl) {
+    const tops = [
+      { rank:1, emoji:'🌺', name:'وردة الكاميليا ',   cat:'ورد',     pct:92 },
+      { rank:2, emoji:'🌹', name:'باقة ورد عباد الشمس ',    cat:'باقات',       pct:85 },
+      { rank:3, emoji:'🌸', name:'باقة ورد الليليوم الأبيض ',   cat:'باقات',       pct:72 },
+      { rank:4, emoji:'💜', name:' وردة الكاميليا ',     cat:'ورد',       pct:60 },
+      { rank:5, emoji:'🌻', name:'باقة الكاميليا ',     cat:' باقات', pct:48 },
+    ];
+    const rankClass = ['gold','silver','bronze','',''];
+    topEl.innerHTML = tops.map((p,i) => `
+      <div class="top-prod-row">
+        <div class="top-prod-rank ${rankClass[i]}">${p.rank}</div>
+        <div class="top-prod-emoji">${p.emoji}</div>
+        <div class="top-prod-info">
+          <div class="top-prod-name">${p.name}</div>
+          <div class="top-prod-cat">${p.cat}</div>
+        </div>
+        <div class="top-prod-bar-wrap">
+          <div class="top-prod-bar-track">
+            <div class="top-prod-bar-fill" style="width:${p.pct}%"></div>
+          </div>
+        </div>
+        <span class="top-prod-pct">${p.pct}%</span>
+      </div>
+    `).join('');
+  }
+
+  // Category breakdown
+  const catEl = document.getElementById('category-breakdown');
+  if (catEl) {
+    const cats = [
+      { name:'ورد',           pct:42, color:'var(--blush-deep)' },
+      { name:'باقات',         pct:28, color:'var(--sage)' },
+      { name:'مسكات',           pct:15, color:'var(--olive)' },
+    ];
+    catEl.innerHTML = cats.map(c => `
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:.85rem;font-weight:600;min-width:100px;color:var(--grey-700)">${c.name}</span>
+        <div style="flex:1;height:8px;background:var(--grey-200);border-radius:99px;overflow:hidden;">
+          <div style="height:100%;width:${c.pct}%;background:${c.color};border-radius:99px;"></div>
+        </div>
+        <span style="font-size:.82rem;font-weight:700;color:var(--grey-700);min-width:32px;text-align:left">${c.pct}%</span>
+      </div>
+    `).join('');
+  }
+});
+</script>
+</body>
+</html>

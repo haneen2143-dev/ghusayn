@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الموارد البشرية</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── متغيرات اللون ── */
+    :root {
+      --sage:        #7a9e7e;
+      --sage-dark:   #4e6e52;
+      --sage-light:  #c8deca;
+      --blush:       #e8c4c4;
+      --blush-deep:  #c47c7c;
+      --olive:       #8a8a5a;
+      --grey-100:    #f7f7f5;
+      --grey-200:    #e8e8e4;
+      --grey-400:    #aaa9a3;
+      --grey-700:    #4a4a46;
+      --white:       #ffffff;
+      --shadow-sm:   0 2px 8px rgba(0,0,0,.07);
+      --shadow-md:   0 4px 20px rgba(0,0,0,.10);
+      --radius:      14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--grey-100);
+      color: var(--grey-700);
+      min-height: 100vh;
+    }
+
+    /* ── شريط التنقل ── */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      letter-spacing: .5px;
+    }
+    .navbar-links { display: flex; gap: 1.5rem; }
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--grey-400);
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    .navbar-links a:hover { color: var(--sage-dark); }
+
+    /* ── محتوى الصفحة ── */
+    .hr-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── رأس الصفحة ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .page-header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+    .page-header p {
+      color: var(--grey-400);
+      font-size: .9rem;
+      margin-top: .2rem;
+    }
+    .btn-add {
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      padding: .65rem 1.4rem;
+      border-radius: 99px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-add:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+    /* ── بطاقات الإحصاء ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .stat-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .stat-icon.green  { background: #e8f4ea; }
+    .stat-icon.blush  { background: #fdf0f0; }
+    .stat-icon.olive  { background: #f2f2e8; }
+    .stat-icon.blue   { background: #eaf2ff; }
+    .stat-info .num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--grey-700);
+      line-height: 1;
+    }
+    .stat-info .lbl {
+      font-size: .8rem;
+      color: var(--grey-400);
+      margin-top: .25rem;
+    }
+
+    /* ── شريط البحث والفلتر ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: .6rem 1rem .6rem 2.4rem;
+      border: 1.5px solid var(--grey-200);
+      border-radius: 99px;
+      font-size: .9rem;
+      background: var(--white);
+      color: var(--grey-700);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-box input:focus { border-color: var(--sage); }
+    .search-box .icon {
+      position: absolute;
+      left: .85rem; top: 50%;
+      transform: translateY(-50%);
+      color: var(--grey-400);
+      font-size: .9rem;
+      pointer-events: none;
+    }
+    .filter-select {
+      padding: .6rem 1rem;
+      border: 1.5px solid var(--grey-200);
+      border-radius: 99px;
+      font-size: .85rem;
+      background: var(--white);
+      color: var(--grey-700);
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ── جدول الموظفين ── */
+    .table-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    thead {
+      background: var(--grey-100);
+      border-bottom: 1px solid var(--grey-200);
+    }
+    thead th {
+      padding: .85rem 1.2rem;
+      text-align: right;
+      font-weight: 600;
+      color: var(--grey-400);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--grey-200);
+      transition: background .15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafaf8; }
+    tbody td {
+      padding: .9rem 1.2rem;
+      vertical-align: middle;
+    }
+
+    /* ── خلية الاسم ── */
+    .emp-name {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+    .av-green  { background: var(--sage); }
+    .av-blush  { background: var(--blush-deep); }
+    .av-olive  { background: var(--olive); }
+    .av-teal   { background: #5a8a8a; }
+    .av-gold   { background: #b8973a; }
+    .emp-full  { font-weight: 600; color: var(--grey-700); }
+    .emp-id    { font-size: .75rem; color: var(--grey-400); }
+
+    /* ── شارة الحالة ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .25rem .7rem;
+      border-radius: 99px;
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.active   { background: #e8f4ea; color: var(--sage-dark); }
+    .badge.leave    { background: #fdf0f0; color: var(--blush-deep); }
+    .badge.remote   { background: #eaf2ff; color: #3a72c4; }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ── أزرار الإجراءات ── */
+    .actions { display: flex; gap: .5rem; }
+    .action-btn {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--grey-200);
+      background: var(--white);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      transition: background .15s, border-color .15s;
+    }
+    .action-btn:hover { background: var(--grey-100); border-color: var(--sage); }
+
+    /* ── شريط التقدم للراتب ── */
+    .salary-bar {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--grey-200);
+      border-radius: 99px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--sage);
+    }
+    .salary-amt { font-size: .82rem; font-weight: 600; color: var(--grey-700); white-space: nowrap; }
+
+    /* ── التذييل ── */
+    .table-footer {
+      padding: .85rem 1.2rem;
+      border-top: 1px solid var(--grey-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .82rem;
+      color: var(--grey-400);
+      background: var(--white);
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .pagination { display: flex; gap: .4rem; }
+    .page-btn {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid var(--grey-200);
+      background: var(--white);
+      cursor: pointer;
+      font-size: .82rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s;
+    }
+    .page-btn.active { background: var(--sage); color: var(--white); border-color: var(--sage); }
+    .page-btn:hover:not(.active) { background: var(--grey-100); }
+
+    /* ── مودال الإضافة ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      animation: slideUp .25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .modal h2 {
+      font-size: 1.15rem;
+      color: var(--sage-dark);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: .8rem; font-weight: 600; color: var(--grey-400); }
+    .form-group input,
+    .form-group select {
+      padding: .6rem .9rem;
+      border: 1.5px solid var(--grey-200);
+      border-radius: 8px;
+      font-size: .9rem;
+      background: var(--white);
+      color: var(--grey-700);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--sage); }
+    .modal-actions {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.5rem;
+      justify-content: flex-end;
+    }
+    .btn-cancel {
+      padding: .6rem 1.2rem;
+      border: 1.5px solid var(--grey-200);
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--grey-700);
+      font-size: .9rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-cancel:hover { background: var(--grey-100); }
+    .btn-save {
+      padding: .6rem 1.4rem;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-radius: 99px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-save:hover { background: var(--sage-dark); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      thead th:nth-child(4),
+      tbody td:nth-child(4),
+      thead th:nth-child(5),
+      tbody td:nth-child(5) { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<nav class="navbar">
+  <div class="logo">غُـصـين ERP</div>
+  <div class="navbar-links">
+    <a href="#">لوحة التحكم</a>
+    <a href="#">الموارد البشرية</a>
+  </div>
+</nav>
+
+<!-- المحتوى الرئيسي -->
+<div class="hr-container">
+
+  <!-- رأس الصفحة -->
+  <div class="page-header">
+    <div>
+      <h1>👥 الموارد البشرية</h1>
+      <p>إدارة الموظفين، الرواتب، والإجازات</p>
+    </div>
+    <button class="btn-add" onclick="openModal()">
+      <span>＋</span> إضافة موظف
+    </button>
+  </div>
+
+  <!-- بطاقات الإحصاء -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon green">👥</div>
+      <div class="stat-info">
+        <div class="num" id="totalEmp">12</div>
+        <div class="lbl">إجمالي الموظفين</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div class="stat-info">
+        <div class="num" id="activeEmp">9</div>
+        <div class="lbl">موظفون نشطون</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blush">🌴</div>
+      <div class="stat-info">
+        <div class="num" id="leaveEmp">2</div>
+        <div class="lbl">في إجازة</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">🏠</div>
+      <div class="stat-info">
+        <div class="num" id="remoteEmp">1</div>
+        <div class="lbl">عن بُعد</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط البحث -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن موظف..." oninput="filterTable()">
+    </div>
+    <select class="filter-select" id="deptFilter" onchange="filterTable()">
+      <option value="">كل الأقسام</option>
+      <option value="المبيعات">المبيعات</option>
+      <option value="التسويق">التسويق</option>
+      <option value="المخازن">المخازن</option>
+      <option value="المحاسبة">المحاسبة</option>
+      <option value="التقنية">التقنية</option>
+    </select>
+    <select class="filter-select" id="statusFilter" onchange="filterTable()">
+      <option value="">كل الحالات</option>
+      <option value="نشط">نشط</option>
+      <option value="إجازة">إجازة</option>
+      <option value="عن بُعد">عن بُعد</option>
+    </select>
+  </div>
+
+  <!-- جدول الموظفين -->
+  <div class="table-wrap">
+    <table id="empTable">
+      <thead>
+        <tr>
+          <th>الموظف</th>
+          <th>القسم</th>
+          <th>المسمى الوظيفي</th>
+          <th>الراتب</th>
+          <th>تاريخ التعيين</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="empBody">
+        <!-- تُعبَّأ بالـ JS -->
+      </tbody>
+    </table>
+
+    <div class="table-footer">
+      <span id="countLabel">عرض 12 موظف</span>
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال الإضافة -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <h2>👤 إضافة موظف جديد</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>الاسم الأول</label>
+        <input type="text" id="fName" placeholder="مثال: سارة">
+      </div>
+      <div class="form-group">
+        <label>اسم العائلة</label>
+        <input type="text" id="lName" placeholder="مثال: العمري">
+      </div>
+      <div class="form-group">
+        <label>القسم</label>
+        <select id="dept">
+          <option value="">اختر القسم</option>
+          <option>المبيعات</option>
+          <option>التسويق</option>
+          <option>المخازن</option>
+          <option>المحاسبة</option>
+          <option>التقنية</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>المسمى الوظيفي</label>
+        <input type="text" id="jobTitle" placeholder="مثال: مدير مبيعات">
+      </div>
+      <div class="form-group">
+        <label>الراتب (ر.س)</label>
+        <input type="number" id="salary" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>تاريخ التعيين</label>
+        <input type="date" id="hireDate">
+      </div>
+      <div class="form-group full">
+        <label>الحالة</label>
+        <select id="empStatus">
+          <option value="نشط">نشط</option>
+          <option value="إجازة">إجازة</option>
+          <option value="عن بُعد">عن بُعد</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      <button class="btn-save" onclick="addEmployee()">حفظ الموظف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── بيانات أولية ── */
+  let employees = [
+    { id:'EMP-001', first:'نورة',   last:'الشمري',  dept:'المبيعات',  title:'مديرة مبيعات',       salary:12000, hire:'2021-03-15', status:'نشط'    },
+    { id:'EMP-002', first:'عبدالله',last:'القحطاني',dept:'التقنية',   title:'مطور برمجيات',       salary:15000, hire:'2020-07-01', status:'عن بُعد' },
+    { id:'EMP-003', first:'ريم',    last:'العمري',  dept:'التسويق',   title:'مصممة جرافيك',       salary:9500,  hire:'2022-01-10', status:'نشط'    },
+    { id:'EMP-004', first:'فيصل',   last:'الدوسري', dept:'المحاسبة',  title:'محاسب أول',          salary:11000, hire:'2019-11-20', status:'نشط'    },
+    { id:'EMP-005', first:'لمى',    last:'السعيد',  dept:'المبيعات',  title:'مندوبة مبيعات',      salary:8000,  hire:'2023-04-05', status:'إجازة'  },
+    { id:'EMP-006', first:'خالد',   last:'المطيري', dept:'المخازن',   title:'مشرف مخازن',         salary:8500,  hire:'2021-09-12', status:'نشط'    },
+    { id:'EMP-007', first:'دانا',   last:'الزهراني',dept:'التسويق',   title:'مديرة تسويق رقمي',   salary:13000, hire:'2020-02-28', status:'نشط'    },
+    { id:'EMP-008', first:'سلطان',  last:'العتيبي', dept:'التقنية',   title:'مهندس شبكات',        salary:14000, hire:'2018-06-15', status:'نشط'    },
+    { id:'EMP-009', first:'هيا',    last:'الحربي',  dept:'المحاسبة',  title:'مراجعة داخلية',      salary:10500, hire:'2022-08-20', status:'نشط'    },
+    { id:'EMP-010', first:'تركي',   last:'الرشيد',  dept:'المبيعات',  title:'مدير إقليمي',        salary:16000, hire:'2017-12-01', status:'إجازة'  },
+    { id:'EMP-011', first:'منى',    last:'السبيعي', dept:'التسويق',   title:'منسقة فعاليات',      salary:7500,  hire:'2023-09-15', status:'نشط'    },
+    { id:'EMP-012', first:'محمد',   last:'الغامدي', dept:'المخازن',   title:'أمين مستودع',        salary:7000,  hire:'2022-05-03', status:'نشط'    },
+  ];
+
+  const avatarColors = ['av-green','av-blush','av-olive','av-teal','av-gold'];
+
+  function getInitials(f, l) { return f[0] + l[0]; }
+  function getColor(id) {
+    const n = parseInt(id.replace('EMP-',''));
+    return avatarColors[(n - 1) % avatarColors.length];
+  }
+  function statusBadge(s) {
+    const map = { 'نشط':'active', 'إجازة':'leave', 'عن بُعد':'remote' };
+    return `<span class="badge ${map[s]||'active'}"><span class="badge-dot"></span>${s}</span>`;
+  }
+  function salaryBar(sal) {
+    const max = 18000;
+    const pct = Math.round((sal / max) * 100);
+    return `<div class="salary-bar">
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="salary-amt">${sal.toLocaleString('ar-SA')} ر.س</span>
+    </div>`;
+  }
+
+  function renderTable(data) {
+    const tbody = document.getElementById('empBody');
+    tbody.innerHTML = data.map(e => `
+      <tr>
+        <td>
+          <div class="emp-name">
+            <div class="avatar ${getColor(e.id)}">${getInitials(e.first, e.last)}</div>
+            <div>
+              <div class="emp-full">${e.first} ${e.last}</div>
+              <div class="emp-id">${e.id}</div>
+            </div>
+          </div>
+        </td>
+        <td>${e.dept}</td>
+        <td>${e.title}</td>
+        <td>${salaryBar(e.salary)}</td>
+        <td>${e.hire}</td>
+        <td>${statusBadge(e.status)}</td>
+        <td>
+          <div class="actions">
+            <button class="action-btn" title="تعديل">✏️</button>
+            <button class="action-btn" title="حذف" onclick="deleteEmp('${e.id}')">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+    updateStats(data);
+    document.getElementById('countLabel').textContent = `عرض ${data.length} موظف`;
+  }
+
+  function updateStats(data) {
+    document.getElementById('totalEmp').textContent  = employees.length;
+    document.getElementById('activeEmp').textContent = employees.filter(e => e.status === 'نشط').length;
+    document.getElementById('leaveEmp').textContent  = employees.filter(e => e.status === 'إجازة').length;
+    document.getElementById('remoteEmp').textContent = employees.filter(e => e.status === 'عن بُعد').length;
+  }
+
+  function filterTable() {
+    const q    = document.getElementById('searchInput').value.toLowerCase();
+    const dept = document.getElementById('deptFilter').value;
+    const stat = document.getElementById('statusFilter').value;
+    const res  = employees.filter(e => {
+      const name = `${e.first} ${e.last}`.toLowerCase();
+      return (!q    || name.includes(q) || e.id.toLowerCase().includes(q))
+          && (!dept || e.dept   === dept)
+          && (!stat || e.status === stat);
+    });
+    renderTable(res);
+  }
+
+  function deleteEmp(id) {
+    if (!confirm('هل تريد حذف هذا الموظف؟')) return;
+    employees = employees.filter(e => e.id !== id);
+    filterTable();
+  }
+
+  /* ── مودال ── */
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function addEmployee() {
+    const first  = document.getElementById('fName').value.trim();
+    const last   = document.getElementById('lName').value.trim();
+    const dept   = document.getElementById('dept').value;
+    const title  = document.getElementById('jobTitle').value.trim();
+    const salary = parseInt(document.getElementById('salary').value) || 0;
+    const hire   = document.getElementById('hireDate').value;
+    const status = document.getElementById('empStatus').value;
+
+    if (!first || !last || !dept || !title) {
+      alert('يرجى تعبئة جميع الحقول المطلوبة.');
+      return;
+    }
+    const newId = 'EMP-' + String(employees.length + 1).padStart(3, '0');
+    employees.push({ id: newId, first, last, dept, title, salary, hire: hire || new Date().toISOString().slice(0,10), status });
+    closeModal();
+    filterTable();
+
+    // مسح الحقول
+    ['fName','lName','jobTitle','salary','hireDate'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('dept').value = '';
+    document.getElementById('empStatus').value = 'نشط';
+  }
+
+  /* ── تهيئة ── */
+  renderTable(employees);
+</script>
+</body>
+</html>

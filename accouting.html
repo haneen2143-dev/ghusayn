@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>غُصين — المحاسبة</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="notification"></div>
+<nav class="navbar">
+  <div class="navbar-brand"><div class="brand-icon">🌿</div><span class="brand-name">غُصين</span></div>
+  <div class="navbar-nav"><a href="store.html">المتجر</a><a href="dashboard.html">لوحة التحكم</a></div>
+  <div class="navbar-actions"><button class="btn btn-outline btn-sm" onclick="logoutAdmin()">خروج</button></div>
+</nav>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <span class="sidebar-section-label">الرئيسية</span>
+    <a href="dashboard.html" class="sidebar-link"><span class="s-icon">📊</span> لوحة التحكم</a>
+    <span class="sidebar-section-label">المتجر</span>
+    <a href="inventory.html" class="sidebar-link"><span class="s-icon">📦</span> المخزون</a>
+    <a href="orders.html" class="sidebar-link"><span class="s-icon">🛒</span> الطلبات</a>
+    <a href="customers.html" class="sidebar-link"><span class="s-icon">👥</span> العملاء</a>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-section-label">الإدارة</span>
+    <a href="accouting.html" class="sidebar-link active"><span class="s-icon">💰</span> المحاسبة</a>
+    <a href="reports.html" class="sidebar-link"><span class="s-icon">📈</span> التقارير</a>
+    <a href="hr.html" class="sidebar-link"><span class="s-icon">🧑‍💼</span> الموارد البشرية</a>
+    <div class="sidebar-divider"></div>
+    <a href="store.html" class="sidebar-link"><span class="s-icon">🌐</span> زيارة المتجر</a>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="page-header">
+      <h1>المحاسبة المالية 💰</h1>
+      <p>ملخص الإيرادات والمصاريف والأرباح</p>
+    </div>
+
+    <!-- Finance cards -->
+    <div class="accounting-grid">
+      <div class="finance-card">
+        <div class="finance-label">إجمالي الإيرادات</div>
+        <div class="finance-value green" id="acc-revenue">—</div>
+        <div class="finance-sub">منذ بداية التشغيل</div>
+        <div class="chart-bars" id="revenue-chart" style="align-items:flex-end;"></div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-label">المصاريف التشغيلية</div>
+        <div class="finance-value red" id="acc-expenses">—</div>
+        <div class="finance-sub">إيجار + رواتب + توريد</div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-label">صافي الربح</div>
+        <div class="finance-value green" id="acc-profit">—</div>
+        <div class="finance-sub">الإيرادات - المصاريف</div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-label">عدد الفواتير</div>
+        <div class="finance-value" id="acc-orders">—</div>
+        <div class="finance-sub">إجمالي الطلبات المكتملة</div>
+      </div>
+    </div>
+
+    <!-- Expense breakdown -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h3 style="font-size:1rem;">تفصيل المصاريف</h3>
+        <span class="badge badge-grey">يونيو 2025</span>
+      </div>
+      <div class="table-wrapper" style="border:none;border-radius:0;">
+        <table class="erp-table">
+          <thead>
+            <tr><th>البند</th><th>الفئة</th><th>المبلغ</th><th>الحالة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>إيجار المحل</td><td><span class="badge badge-grey">ثابت</span></td><td>800 ر.س</td><td><span class="badge badge-green">مدفوع</span></td></tr>
+            <tr><td>رواتب الفريق</td><td><span class="badge badge-grey">ثابت</span></td><td>600 ر.س</td><td><span class="badge badge-green">مدفوع</span></td></tr>
+            <tr><td>توريد الزهور</td><td><span class="badge badge-olive">متغير</span></td><td>280 ر.س</td><td><span class="badge badge-green">مدفوع</span></td></tr>
+            <tr><td>شحن وتوصيل</td><td><span class="badge badge-olive">متغير</span></td><td>120 ر.س</td><td><span class="badge badge-warn">معلّق</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<s

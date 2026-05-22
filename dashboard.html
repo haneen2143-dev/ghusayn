@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>غُصين — الموارد البشرية</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="notification"></div>
+<nav class="navbar">
+  <div class="navbar-brand"><div class="brand-icon">🌿</div><span class="brand-name">غُصين</span></div>
+  <div class="navbar-nav"><a href="store.html">المتجر</a><a href="dashboard.html">لوحة التحكم</a></div>
+  <div class="navbar-actions"><button class="btn btn-outline btn-sm" onclick="logoutAdmin()">خروج</button></div>
+</nav>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <span class="sidebar-section-label">الرئيسية</span>
+    <a href="dashboard.html" class="sidebar-link"><span class="s-icon">📊</span> لوحة التحكم</a>
+    <span class="sidebar-section-label">المتجر</span>
+    <a href="inventory.html" class="sidebar-link"><span class="s-icon">📦</span> المخزون</a>
+    <a href="orders.html" class="sidebar-link"><span class="s-icon">🛒</span> الطلبات</a>
+    <a href="customers.html" class="sidebar-link"><span class="s-icon">👥</span> العملاء</a>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-section-label">الإدارة</span>
+    <a href="accouting.html" class="sidebar-link"><span class="s-icon">💰</span> المحاسبة</a>
+    <a href="reports.html" class="sidebar-link"><span class="s-icon">📈</span> التقارير</a>
+    <a href="hr.html" class="sidebar-link active"><span class="s-icon">🧑‍💼</span> الموارد البشرية</a>
+    <div class="sidebar-divider"></div>
+    <a href="store.html" class="sidebar-link"><span class="s-icon">🌐</span> زيارة المتجر</a>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1>الموارد البشرية 🧑‍💼</h1>
+        <p>إدارة الفريق والحضور والأقسام</p>
+      </div>
+      <button class="btn btn-primary">+ إضافة موظفة</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:2rem;">
+      <div class="stat-card">
+        <div class="stat-icon green">👩‍💼</div>
+        <div class="stat-info"><div class="stat-label">إجمالي الموظفات</div><div class="stat-value">6</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon olive">✅</div>
+        <div class="stat-info"><div class="stat-label">حاضرات اليوم</div><div class="stat-value">5</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blush">🏢</div>
+        <div class="stat-info"><div class="stat-label">الأقسام</div><div class="stat-value">4</div></div>
+      </div>
+    </div>
+
+    <div id="hr-grid" class="hr-grid"></div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

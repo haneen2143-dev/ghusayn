@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>غُصين — المتجر</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="store-body">
+
+<!-- Notification -->
+<div id="notification"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="brand-icon">🌿</div>
+    <span class="brand-name">غُصين</span>
+  </div>
+
+  <div class="navbar-nav">
+    <a href="store.html" class="active">المتجر</a>
+    <a href="cart.html">السلة</a>
+    <a href="orders.html">طلباتي</a>
+   <a href="admin-login.html">لوحة التحكم</a>
+  </div>
+
+  <div class="navbar-actions">
+    <a href="cart.html" class="cart-btn">
+      <span>🛒</span>
+      <span>السلة</span>
+      <span class="cart-count" style="display:none">0</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow"> اجمل الأزهار بين يديك 🌸</div>
+      <h1 class="display-title">
+        أجمل الأزهار<br/>
+        <em>لأجمل اللحظات</em>
+      </h1>
+      <p class="hero-desc">
+  هنا غُـصـين ذاكرة العمر السعيد 
+مشروع ابداعي رقيق يجسد اعذب مواطن الورد وابهى تغليف الهدايا
+مليئة بالعاطفة وصدق الشعور ننسجها لكم  من غُـصـن الفؤاد قبل ايدينا ونقدمها ببهاء لا يُــنسى !<br/>
+      </p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary btn-lg">تسوّقي الآن ✿</a>
+        <a href="orders.html" class="btn btn-outline btn-lg">طلباتي</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-flower-frame">
+  <img src="صورة المتجر.jpg" alt="غصين" class="hero-image">
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section" id="products">
+  <h2 class="section-title">تصفحي حسب النوع</h2>
+  <p class="section-sub">اختاري فئتك المفضلة</p>
+
+  <div class="categories-row">
+    <button class="cat-chip active" data-cat="الكل">الكل</button>
+
+    <button class="cat-chip" data-cat="ورد">
+      ورد
+    </button>
+
+    <button class="cat-chip" data-cat="باقات">
+      باقات
+    </button>
+
+    <button class="cat-chip" data-cat="مسكات">
+      مسكات
+    </button>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products-section">
+  <h2 class="section-title">تشكيلتنا المميزة</h2>
+  <p class="section-sub">كل زهرة قصة جمال</p>
+  <div class="products-grid" id="products-grid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="store-footer">
+  <div class="footer-brand">غُصين</div>
+  <p class="footer-tagline">نُزيّن لحظاتكِ بأرقى الزهور</p>
+  <div class="footer-links">
+    <a href="store.html">المتجر</a>
+    <a href="cart.html">السلة</a>
+    <a href="orders.html">الطلبات</a>
+    <a href="admin-login.html">الإدارة</a>
+  </div>
+  <p class="footer-copy">© 2025 غُصين — جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

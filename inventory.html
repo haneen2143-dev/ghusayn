@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>غُصين — المخزون</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="notification"></div>
+<nav class="navbar">
+  <div class="navbar-brand"><div class="brand-icon">🌿</div><span class="brand-name">غُصين</span></div>
+  <div class="navbar-nav"><a href="store.html">المتجر</a><a href="dashboard.html">لوحة التحكم</a></div>
+  <div class="navbar-actions"><button class="btn btn-outline btn-sm" onclick="logoutAdmin()">خروج</button></div>
+</nav>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <span class="sidebar-section-label">الرئيسية</span>
+    <a href="dashboard.html" class="sidebar-link"><span class="s-icon">📊</span> لوحة التحكم</a>
+    <span class="sidebar-section-label">المتجر</span>
+    <a href="inventory.html" class="sidebar-link active"><span class="s-icon">📦</span> المخزون</a>
+    <a href="orders.html" class="sidebar-link"><span class="s-icon">🛒</span> الطلبات</a>
+    <a href="customers.html" class="sidebar-link"><span class="s-icon">👥</span> العملاء</a>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-section-label">الإدارة</span>
+    <a href="accounting.html" class="sidebar-link"><span class="s-icon">💰</span> المحاسبة</a>
+    <a href="reports.html" class="sidebar-link"><span class="s-icon">📈</span> التقارير</a>
+    <a href="hr.html" class="sidebar-link"><span class="s-icon">🧑‍💼</span> الموارد البشرية</a>
+    <div class="sidebar-divider"></div>
+    <a href="store.html" class="sidebar-link"><span class="s-icon">🌐</span> زيارة المتجر</a>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="page-header flex-between" style="display:flex;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1>إدارة المخزون 📦</h1>
+        <p>تتبع مستويات المخزون وحالة كل منتج</p>
+      </div>
+      <button class="btn btn-primary">+ إضافة منتج</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <div class="stat-icon green">📦</div>
+        <div class="stat-info"><div class="stat-label">إجمالي المنتجات</div><div class="stat-value">8</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon olive">✅</div>
+        <div class="stat-info"><div class="stat-label">متوفر</div><div class="stat-value">5</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blush">⚠️</div>
+        <div class="stat-info"><div class="stat-label">منخفض / نفد</div><div class="stat-value">3</div></div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="card mb-4" style="margin-bottom:1.25rem;">
+      <div class="card-body" style="padding:1rem 1.5rem;">
+        <div class="search-bar">
+          <span class="s-icon">🔍</span>
+          <input class="form-control" id="inventory-search" type="text" placeholder="ابحثي عن منتج أو كود..."/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table class="erp-table">
+        <thead>
+          <tr>
+            <th>اسم المنتج</th>
+            <th>الكود (SKU)</th>
+            <th>المخزون</th>
+            <th>الحد الأدنى</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-body"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>غُصين — تجربة الزهور الفاخرة</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* ── Extra intro-only styles ── */
+  .intro-page { cursor: default; }
+
+  .particles-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .p-dot {
+    position: absolute;
+    border-radius: 50%;
+    animation: particleFloat var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--del, 0s);
+  }
+
+  .intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Subtle grain texture */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+    z-index: 2;
+  }
+
+  .corner-deco {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    opacity: 0.08;
+    font-size: 6rem;
+    pointer-events: none;
+    z-index: 1;
+    animation: cornerFloat 6s ease-in-out infinite;
+  }
+
+  .corner-deco.tl { top: 1rem; right: 1rem; animation-delay: 0s; }
+  .corner-deco.bl { bottom: 1rem; right: 1rem; animation-delay: 1.5s; }
+  .corner-deco.tr { top: 1rem; left: 1rem; animation-delay: 3s; }
+  .corner-deco.br { bottom: 1rem; left: 1rem; animation-delay: 4.5s; }
+
+  @keyframes cornerFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-10px) rotate(10deg); }
+  }
+
+  .skip-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    font-size: 0.8rem;
+    color: var(--grey-400);
+    padding: 0.4rem 1rem;
+    border-radius: 99px;
+    border: 1px solid var(--grey-300);
+    background: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 4s;
+  }
+
+  .skip-btn:hover { background: white; color: var(--grey-700); }
+</style>
+</head>
+<body>
+<div class="intro-page">
+
+  <!-- Grain -->
+  <div class="grain-overlay"></div>
+
+  <!-- Corner decorations -->
+  <div class="corner-deco tl">🌿</div>
+  <div class="corner-deco bl">🌸</div>
+  <div class="corner-deco tr">✿</div>
+  <div class="corner-deco br">🌱</div>
+
+  <!-- Orbit rings -->
+  <div class="orbit-ring orbit-ring-1"></div>
+  <div class="orbit-ring orbit-ring-2"></div>
+
+  <!-- Floating particles -->
+  <div class="particles-wrap" id="particles"></div>
+
+  <!-- Main content -->
+  <div class="intro-content">
+
+    <!-- SVG Rose -->
+    <div class="rose-svg-wrap">
+      <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Stem -->
+        <path class="stem"
+          d="M100 200 C100 180, 95 160, 100 140 C105 120, 98 100, 100 85"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Leaf 1 -->
+        <ellipse class="leaf leaf-1"
+          cx="82" cy="155" rx="18" ry="9"
+          transform="rotate(-30 82 155)"/>
+
+        <!-- Leaf 2 -->
+        <ellipse class="leaf leaf-2"
+          cx="118" cy="135" rx="18" ry="9"
+          transform="rotate(30 118 135)"/>
+
+        <!-- Petals (blooming from center) -->
+        <g class="petals-group">
+          <!-- Petal 1 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(0 100 85)"/>
+          <!-- Petal 2 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(60 100 85)"/>
+          <!-- Petal 3 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(120 100 85)"/>
+          <!-- Petal 4 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(180 100 85)"/>
+          <!-- Petal 5 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(240 100 85)"/>
+          <!-- Petal 6 -->
+          <ellipse class="petal" cx="100" cy="65" rx="18" ry="28" transform="rotate(300 100 85)"/>
+        </g>
+
+        <!-- Center -->
+        <circle class="rose-center" cx="100" cy="85" r="14"/>
+        <circle style="fill:#F5EAEA;opacity:0;animation:fadeIn 0.5s ease forwards 2.6s;" cx="100" cy="85" r="8"/>
+
+        <!-- Dew drops -->
+        <circle class="dew dew-1" cx="115" cy="72" r="4"/>
+        <circle class="dew dew-2" cx="87"  cy="68" r="3"/>
+
+      </svg>
+    </div>
+
+    <!-- Brand -->
+    <h1 class="intro-brand">غُـصيـن</h1>
+    <div class="intro-line"></div>
+    <p class="intro-subtitle">Ghusain Flowers</p>
+    <p class="intro-tagline">تجربة الزهور الفاخرة  </p>
+
+    <!-- CTA -->
+    <div class="intro-enter-btn">
+      <a href="store.html">
+        اكتشفي المتجر
+        <span class="arrow">←</span>
+      </a>
+    </div>
+
+  </div><!-- /intro-content -->
+
+</div><!-- /intro-page -->
+
+<button class="skip-btn" onclick="window.location.href='store.html'">تخطي ←</button>
+
+<script>
+// Generate floating particles
+(function(){
+  const wrap = document.getElementById('particles');
+  const colors = ['#7A9E7E','#B8D4BB','#E8C4C4','#D4A0A0','#A8C5AB'];
+  for(let i = 0; i < 28; i++){
+    const d = document.createElement('div');
+    d.className = 'p-dot';
+    const size = Math.random() * 8 + 3;
+    d.style.cssText = `
+      width:${size}px;
+      height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${Math.random()*4+3}s;
+      --del:${Math.random()*4}s;
+      opacity:0.4;
+    `;
+    wrap.appendChild(d);
+  }
+})();
+
+// Auto redirect after animation completes (optional)
+// setTimeout(() => window.location.href = 'store.html', 8000);
+</script>
+</body>
+</html>
